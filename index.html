@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang=“ar” dir=“rtl”>
+<head>
+<meta charset=“UTF-8”>
+<meta name=“viewport” content=“width=device-width, initial-scale=1.0”>
+<title>رجّعها | منصة المفقودات</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f7f8f5;color:#183b35}
+header{background:#fff;padding:18px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e5e9e5}
+.logo{font-size:25px;font-weight:bold;color:#147b68}
+nav a{margin:0 10px;color:#35564e;text-decoration:none;font-size:14px}
+button{cursor:pointer;border:0;border-radius:12px;padding:13px 20px;font-size:15px;font-weight:bold}
+.primary{background:#147b68;color:white}
+.secondary{background:#e7f3ee;color:#147b68}
+.hero{padding:65px 8%;background:#e8f3ed;text-align:center}
+.hero h1{font-size:38px;margin:0 0 15px}
+.hero p{color:#55746a;line-height:1.9}
+.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:25px}
+section{padding:35px 7%}
+h2{margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:white;padding:24px;border-radius:18px;border:1px solid #e6ebe6}
+.card h3{margin-top:5px}
+.card p{color:#718078;line-height:1.8}
+form{background:white;padding:24px;border-radius:18px;max-width:550px;margin:auto}
+label{display:block;margin:15px 0 7px;font-weight:bold}
+input,textarea,select{width:100%;padding:13px;border:1px solid #dce5df;border-radius:10px;font:inherit}
+textarea{min-height:90px}
+.hidden{display:none}
+.item{background:white;padding:17px;border-radius:14px;margin:12px 0;border:1px solid #e5e9e5}
+footer{text-align:center;padding:25px;color:#718078}
+</style>
+</head>
+<body>
+<header>
+<div class=“logo”>رجّعها ♻</div>
+<nav>
+<a href=“#home”>الرئيسية</a>
+<a href=“#services”>الخدمات</a>
+<a href=“#search”>البحث</a>
+</nav>
+</header>
+
+<div class=“hero” id=“home”>
+<h1>ضاع منك شيء؟ نساعدك ترجّعه!</h1>
+<p>منصة رجّعها تربط بين الأشخاص الذين فقدوا أغراضهم<br>والأشخاص الذين عثروا عليها بطريقة سهلة ومنظمة.</p>
+<div class=“actions”>
+<button class=“primary” onclick=“showForm(‘lost’)”>أبلغ عن غرض مفقود</button>
+<button class=“secondary” onclick=“showForm(‘found’)”>أبلغ عن غرض عثرت عليه</button>
+</div>
+</div>
+
+<section id=“services”>
+<h2>كيف نساعدك؟</h2>
+<div class=“grid”>
+<div class=“card”>
+<h3>🔎 المفقودات</h3>
+<p>سجل الغرض الذي فقدته وأضف وصفه ومكان فقدانه.</p>
+</div>
+<div class=“card”>
+<h3>📦 الموجودات</h3>
+<p>شارك معلومات الغرض الذي عثرت عليه لمساعدة صاحبه.</p>
+</div>
+<div class=“card”>
+<h3>✨ المطابقة الذكية</h3>
+<p>استعرض الأغراض المسجلة وابحث عن الأغراض المتشابهة.</p>
+</div>
+</div>
+</section>
+
+<section id=“report”>
+<h2 id=“formTitle”>تسجيل غرض</h2>
+<form id=“itemForm”>
+<input type=“hidden” id=“type”>
+<label>اسم الغرض</label>
+<input id=“name” required placeholder=“مثال: محفظة سوداء”>
+<label>وصف الغرض</label>
+<textarea id=“description” required placeholder=“اكتب وصفاً يساعد في التعرف على الغرض”></textarea>
+<label>المكان</label>
+<input id=“place” required placeholder=“أين فُقد أو عُثر عليه؟”>
+<label>تاريخ الواقعة</label>
+<input id=“date” type=“date” required>
+<button class=“primary” style=“width:100%;margin-top:20px”>إرسال البلاغ</button>
+</form>
+</section>
+
+<section id=“search”>
+<h2>الأغراض المسجلة</h2>
+<input id=“searchInput” placeholder=“ابحث عن غرض...” oninput=“renderItems()”>
+<div id=“results”></div>
+</section>
+
+<footer>رجّعها | لأن كل غرض يستحق أن يعود لصاحبه 🤍</footer>
+
+<script>
+let items=[];
+function showForm(type){
+document.getElementById(‘type’).value=type;
+document.getElementById(‘formTitle’).textContent=
+type===‘lost’?’تسجيل غرض مفقود’:’تسجيل غرض تم العثور عليه’;
+document.getElementById(‘report’).scrollIntoView({behavior:’smooth’});
+}
+document.getElementById(‘itemForm’).addEventListener(‘submit’,function(e){
+e.preventDefault();
+items.push({
+type:document.getElementById(‘type’).value,
+name:document.getElementById(‘name’).value,
+description:document.getElementById(‘description’).value,
+place:document.getElementById(‘place’).value,
+date:document.getElementById(‘date’).value
+});
+this.reset();
+renderItems();
+alert(‘تم تسجيل البلاغ بنجاح!’);
+document.getElementById(‘search’).scrollIntoView({behavior:’smooth’});
+});
+function renderItems(){
+let q=document.getElementById(‘searchInput’).value.trim().toLowerCase();
+let filtered=items.filter(x=>(x.name+’ ‘+x.description+’ ‘+x.place).toLowerCase().includes(q));
+document.getElementById(‘results’).innerHTML=filtered.map(x=>`
+<div class=“item”>
+<strong>${x.type===‘lost’?’🔴 غرض مفقود’:’🟢 غرض تم العثور عليه’}: ${escapeHTML(x.name)}</strong>
+<p>${escapeHTML(x.description)}</p>
+<p>📍 ${escapeHTML(x.place)} | ${escapeHTML(x.date)}</p>
+</div>`).join(‘’)||’<p>لا توجد أغراض مسجلة مطابقة للبحث حالياً.</p>’;
+}
+function escapeHTML(s){
+return s.replace(/[&<>”’]/g,c=>({‘&’:’&amp;’,’<‘:’&lt;’,’>’:’&gt;’,’”’:’&quot;’,”’”:’&#39;’}[c]));
+}
+renderItems();
+</script>
+</body>
+</html>
