@@ -3,132 +3,957 @@
 <head>
 <meta charset=“UTF-8”>
 <meta name=“viewport” content=“width=device-width, initial-scale=1.0”>
-<title>رجّعها | منصة المفقودات</title>
+<title>رجّعها | RAJEAHA</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f7f8f5;color:#183b35}
-header{background:#fff;padding:18px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e5e9e5}
-.logo{font-size:25px;font-weight:bold;color:#147b68}
-nav a{margin:0 10px;color:#35564e;text-decoration:none;font-size:14px}
-button{cursor:pointer;border:0;border-radius:12px;padding:13px 20px;font-size:15px;font-weight:bold}
-.primary{background:#147b68;color:white}
-.secondary{background:#e7f3ee;color:#147b68}
-.hero{padding:65px 8%;background:#e8f3ed;text-align:center}
-.hero h1{font-size:38px;margin:0 0 15px}
-.hero p{color:#55746a;line-height:1.9}
-.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:25px}
-section{padding:35px 7%}
-h2{margin-top:0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-.card{background:white;padding:24px;border-radius:18px;border:1px solid #e6ebe6}
-.card h3{margin-top:5px}
-.card p{color:#718078;line-height:1.8}
-form{background:white;padding:24px;border-radius:18px;max-width:550px;margin:auto}
-label{display:block;margin:15px 0 7px;font-weight:bold}
-input,textarea,select{width:100%;padding:13px;border:1px solid #dce5df;border-radius:10px;font:inherit}
-textarea{min-height:90px}
-.hidden{display:none}
-.item{background:white;padding:17px;border-radius:14px;margin:12px 0;border:1px solid #e5e9e5}
-footer{text-align:center;padding:25px;color:#718078}
+:root {
+  —purple: #654A83;
+  —dark: #342542;
+  —lavender: #8B6BB1;
+  —light: #F1EBF7;
+  —pale: #FAF8FC;
+  —border: #EAE2F1;
+  —white: #FFFFFF;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Tahoma, Arial, sans-serif;
+}
+
+body {
+  background: var(—pale);
+  color: var(—dark);
+  line-height: 1.7;
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+header {
+  background: white;
+  border-bottom: 1px solid var(—border);
+  padding: 16px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.logo {
+  color: var(—purple);
+  font-size: 25px;
+  font-weight: bold;
+}
+
+.logo span {
+  display: block;
+  font-size: 11px;
+  color: #8A7B98;
+  letter-spacing: 2px;
+}
+
+nav {
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: var(—dark);
+  text-decoration: none;
+  font-size: 14px;
+}
+
+nav a:hover {
+  color: var(—lavender);
+}
+
+.container {
+  width: min(1100px, 90%);
+  margin: auto;
+}
+
+.hero {
+  padding: 75px 0;
+  background: linear-gradient(120deg, #F1EBF7, #FAF8FC);
+}
+
+.hero-content {
+  display: grid;
+  grid-template-columns: 1.3fr 0.7fr;
+  align-items: center;
+  gap: 35px;
+}
+
+.tag {
+  display: inline-block;
+  background: #E6DCEF;
+  color: var(—purple);
+  padding: 6px 14px;
+  border-radius: 30px;
+  font-size: 13px;
+  margin-bottom: 18px;
+}
+
+.hero h1 {
+  font-size: clamp(32px, 5vw, 48px);
+  line-height: 1.35;
+  margin-bottom: 16px;
+}
+
+.hero h1 span {
+  color: var(—purple);
+}
+
+.hero p {
+  color: #766C80;
+  max-width: 550px;
+  margin-bottom: 25px;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.primary, .outline {
+  border: 0;
+  border-radius: 12px;
+  padding: 12px 20px;
+  text-decoration: none;
+  display: inline-block;
+  font-weight: bold;
+}
+
+.primary {
+  background: var(—purple);
+  color: white;
+}
+
+.primary:hover {
+  background: #503967;
+}
+
+.outline {
+  color: var(—purple);
+  border: 1px solid #D9CBE8;
+  background: white;
+}
+
+.hero-art {
+  background: white;
+  border: 1px solid var(—border);
+  border-radius: 28px;
+  min-height: 230px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 25px;
+}
+
+.hero-art .symbol {
+  font-size: 75px;
+}
+
+.hero-art strong {
+  display: block;
+  color: var(—purple);
+  font-size: 20px;
+}
+
+section {
+  padding: 65px 0;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.section-heading h2 {
+  font-size: 27px;
+  margin-bottom: 7px;
+}
+
+.section-heading p {
+  color: #81778A;
+  font-size: 14px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: -28px;
+  position: relative;
+}
+
+.stat {
+  background: white;
+  padding: 20px;
+  border: 1px solid var(—border);
+  border-radius: 16px;
+  text-align: center;
+}
+
+.stat strong {
+  display: block;
+  font-size: 27px;
+  color: var(—purple);
+}
+
+.stat span {
+  color: #81778A;
+  font-size: 13px;
+}
+
+.form-wrap {
+  background: var(—light);
+  padding: 28px;
+  border-radius: 22px;
+  max-width: 760px;
+  margin: auto;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.field.full {
+  grid-column: 1 / -1;
+}
+
+.field label {
+  font-size: 14px;
+  font-weight: bold;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #DDD2E8;
+  background: white;
+  border-radius: 10px;
+  outline: none;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: var(—lavender);
+  box-shadow: 0 0 0 2px #E6DCEF;
+}
+
+textarea {
+  min-height: 95px;
+  resize: vertical;
+}
+
+.preview {
+  display: none;
+  max-width: 150px;
+  max-height: 130px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-top: 10px;
+}
+
+.form-note {
+  color: #81778A;
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+.search-bar {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.search-bar input {
+  flex: 1;
+}
+
+.filters {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
+.filter {
+  background: white;
+  border: 1px solid var(—border);
+  color: var(—purple);
+  padding: 8px 15px;
+  border-radius: 30px;
+}
+
+.filter.active {
+  background: var(—purple);
+  color: white;
+}
+
+.items-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.item {
+  background: white;
+  border: 1px solid var(—border);
+  border-radius: 17px;
+  overflow: hidden;
+}
+
+.item-image {
+  height: 155px;
+  display: grid;
+  place-items: center;
+  background: var(—light);
+  font-size: 53px;
+}
+
+.item-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.item-content {
+  padding: 17px;
+}
+
+.pill {
+  display: inline-block;
+  background: var(—light);
+  color: var(—purple);
+  border-radius: 20px;
+  padding: 4px 10px;
+  font-size: 11px;
+  margin-bottom: 9px;
+}
+
+.item h3 {
+  font-size: 17px;
+  margin-bottom: 5px;
+}
+
+.item p {
+  color: #81778A;
+  font-size: 13px;
+  margin-bottom: 8px;
+  overflow-wrap: anywhere;
+}
+
+.empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 35px;
+  color: #81778A;
+  background: white;
+  border: 1px dashed var(—border);
+  border-radius: 15px;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 17px;
+}
+
+.about-card {
+  background: white;
+  border: 1px solid var(—border);
+  border-radius: 16px;
+  padding: 23px;
+}
+
+.about-card .emoji {
+  font-size: 30px;
+}
+
+.about-card h3 {
+  margin: 10px 0 5px;
+  font-size: 17px;
+}
+
+.about-card p {
+  color: #81778A;
+  font-size: 13px;
+}
+
+footer {
+  background: var(—dark);
+  color: white;
+  text-align: center;
+  padding: 27px 15px;
+  font-size: 13px;
+}
+
+/* فقاعة المساعد */
+.chat-launcher {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  z-index: 20;
+  background: var(—purple);
+  color: white;
+  border: 0;
+  border-radius: 18px 18px 5px 18px;
+  padding: 13px 19px;
+  box-shadow: 0 5px 20px #34254235;
+  font-weight: bold;
+}
+
+.chat-launcher:hover {
+  background: #503967;
+}
+
+.chat-window {
+  display: none;
+  position: fixed;
+  bottom: 88px;
+  right: 22px;
+  width: min(340px, calc(100vw - 32px));
+  height: 420px;
+  max-height: calc(100vh - 120px);
+  z-index: 20;
+  background: white;
+  border: 1px solid var(—border);
+  border-radius: 18px;
+  box-shadow: 0 8px 35px #34254225;
+  overflow: hidden;
+  flex-direction: column;
+}
+
+.chat-window.open {
+  display: flex;
+}
+
+.chat-header {
+  background: var(—purple);
+  color: white;
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.chat-header button {
+  background: transparent;
+  border: 0;
+  color: white;
+  font-size: 22px;
+}
+
+.chat-messages {
+  flex: 1;
+  padding: 14px;
+  overflow-y: auto;
+  background: #FCFAFE;
+}
+
+.message {
+  padding: 10px 12px;
+  border-radius: 12px;
+  margin-bottom: 10px;
+  max-width: 90%;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.bot {
+  background: var(—light);
+  margin-left: auto;
+}
+
+.user {
+  background: var(—purple);
+  color: white;
+  margin-right: auto;
+}
+
+.chat-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding: 10px 12px;
+  border-top: 1px solid var(—border);
+}
+
+.chat-options button {
+  background: white;
+  border: 1px solid #D9CBE8;
+  color: var(—purple);
+  padding: 7px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+@media (max-width: 750px) {
+  .hero-content {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-art {
+    min-height: 170px;
+  }
+
+  .items-grid, .about-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  header {
+    padding: 14px 5%;
+  }
+
+  nav {
+    gap: 12px;
+  }
+
+  .stats {
+    gap: 8px;
+  }
+
+  .stat {
+    padding: 13px 5px;
+  }
+
+  .stat strong {
+    font-size: 21px;
+  }
+
+  .form-grid, .items-grid, .about-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-wrap {
+    padding: 18px;
+  }
+
+  .search-bar {
+    flex-direction: column;
+  }
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<div class=“logo”>رجّعها ♻</div>
-<nav>
-<a href=“#home”>الرئيسية</a>
-<a href=“#services”>الخدمات</a>
-<a href=“#search”>البحث</a>
-</nav>
+  <div class=“logo”>رجّعها <span>RAJEAHA</span></div>
+  <nav>
+    <a href=“#home”>الرئيسية</a>
+    <a href=“#report”>إضافة بلاغ</a>
+    <a href=“#search”>البحث</a>
+    <a href=“#about”>عن المنصة</a>
+  </nav>
 </header>
 
-<div class=“hero” id=“home”>
-<h1>ضاع منك شيء؟ نساعدك ترجّعه!</h1>
-<p>منصة رجّعها تربط بين الأشخاص الذين فقدوا أغراضهم<br>والأشخاص الذين عثروا عليها بطريقة سهلة ومنظمة.</p>
-<div class=“actions”>
-<button class=“primary” onclick=“showForm(‘lost’)”>أبلغ عن غرض مفقود</button>
-<button class=“secondary” onclick=“showForm(‘found’)”>أبلغ عن غرض عثرت عليه</button>
-</div>
-</div>
+<main>
+<section class=“hero” id=“home”>
+  <div class=“container hero-content”>
+    <div>
+      <span class=“tag”>معًا نعيد الأشياء لأصحابها</span>
+      <h1>غرضك المفقود؟<br><span>يمكن نقدر نرجّعه لك!</span></h1>
+      <p>
+        منصة رجّعها تساعدك في الإبلاغ عن الأغراض المفقودة
+        والعثور على الأشياء التي تم العثور عليها، بطريقة سهلة ومنظمة.
+      </p>
+      <div class=“actions”>
+        <a class=“primary” href=“#report”>أضف بلاغًا</a>
+        <a class=“outline” href=“#search”>ابحث عن غرض</a>
+      </div>
+    </div>
 
-<section id=“services”>
-<h2>كيف نساعدك؟</h2>
-<div class=“grid”>
-<div class=“card”>
-<h3>🔎 المفقودات</h3>
-<p>سجل الغرض الذي فقدته وأضف وصفه ومكان فقدانه.</p>
-</div>
-<div class=“card”>
-<h3>📦 الموجودات</h3>
-<p>شارك معلومات الغرض الذي عثرت عليه لمساعدة صاحبه.</p>
-</div>
-<div class=“card”>
-<h3>✨ المطابقة الذكية</h3>
-<p>استعرض الأغراض المسجلة وابحث عن الأغراض المتشابهة.</p>
-</div>
-</div>
+    <div class=“hero-art”>
+      <div>
+        <div class=“symbol”>🔎</div>
+        <strong>كل غرض له قصة</strong>
+        <p>خلّينا نساعده يرجع لصاحبه</p>
+      </div>
+    </div>
+  </div>
 </section>
 
+<div class=“container stats”>
+  <div class=“stat”>
+    <strong id=“totalCount”>0</strong>
+    <span>إجمالي البلاغات</span>
+  </div>
+  <div class=“stat”>
+    <strong id=“lostCount”>0</strong>
+    <span>أغراض مفقودة</span>
+  </div>
+  <div class=“stat”>
+    <strong id=“foundCount”>0</strong>
+    <span>أغراض تم العثور عليها</span>
+  </div>
+</div>
+
 <section id=“report”>
-<h2 id=“formTitle”>تسجيل غرض</h2>
-<form id=“itemForm”>
-<input type=“hidden” id=“type”>
-<label>اسم الغرض</label>
-<input id=“name” required placeholder=“مثال: محفظة سوداء”>
-<label>وصف الغرض</label>
-<textarea id=“description” required placeholder=“اكتب وصفاً يساعد في التعرف على الغرض”></textarea>
-<label>المكان</label>
-<input id=“place” required placeholder=“أين فُقد أو عُثر عليه؟”>
-<label>تاريخ الواقعة</label>
-<input id=“date” type=“date” required>
-<button class=“primary” style=“width:100%;margin-top:20px”>إرسال البلاغ</button>
-</form>
+  <div class=“container”>
+    <div class=“section-heading”>
+      <h2>إضافة بلاغ جديد</h2>
+      <p>ساعدنا بمعلومات واضحة عن الغرض</p>
+    </div>
+
+    <div class=“form-wrap”>
+      <form id=“reportForm”>
+        <div class=“form-grid”>
+          <div class=“field”>
+            <label for=“reportType”>نوع البلاغ</label>
+            <select id=“reportType” required>
+              <option value=“”>اختاري النوع</option>
+              <option value=“lost”>غرض مفقود</option>
+              <option value=“found”>غرض تم العثور عليه</option>
+            </select>
+          </div>
+
+          <div class=“field”>
+            <label for=“itemName”>اسم الغرض</label>
+            <input id=“itemName” required placeholder=“مثال: محفظة”>
+          </div>
+
+          <div class=“field”>
+            <label for=“category”>التصنيف</label>
+            <select id=“category” required>
+              <option value=“”>اختاري التصنيف</option>
+              <option>أجهزة إلكترونية</option>
+              <option>مستلزمات شخصية</option>
+              <option>مفاتيح</option>
+              <option>بطاقات ومحافظ</option>
+              <option>كتب وأدوات دراسية</option>
+              <option>أخرى</option>
+            </select>
+          </div>
+
+          <div class=“field”>
+            <label for=“location”>الموقع</label>
+            <input id=“location” required placeholder=“مثال: الجامعة”>
+          </div>
+
+          <div class=“field full”>
+            <label for=“description”>وصف الغرض</label>
+            <textarea id=“description” required placeholder=“اكتبي وصفًا يساعد في التعرف على الغرض”></textarea>
+          </div>
+
+          <div class=“field full”>
+            <label for=“photo”>إرفاق صورة (اختياري)</label>
+            <input type=“file” id=“photo” accept=“image/*”>
+            <img id=“preview” class=“preview” alt=“معاينة الصورة”>
+          </div>
+
+          <div class=“field full”>
+            <button class=“primary” type=“submit”>إرسال البلاغ</button>
+          </div>
+        </div>
+        <p class=“form-note”>هذه نسخة تجريبية؛ تُحفظ البلاغات في المتصفح المستخدم حاليًا.</p>
+      </form>
+    </div>
+  </div>
 </section>
 
 <section id=“search”>
-<h2>الأغراض المسجلة</h2>
-<input id=“searchInput” placeholder=“ابحث عن غرض...” oninput=“renderItems()”>
-<div id=“results”></div>
+  <div class=“container”>
+    <div class=“section-heading”>
+      <h2>ابحث عن غرض</h2>
+      <p>اكتبي اسم الغرض أو موقعه للبحث في البلاغات</p>
+    </div>
+
+    <div class=“search-bar”>
+      <input id=“searchInput” placeholder=“مثال: محفظة، مفاتيح، الجامعة...”>
+      <button class=“primary” id=“searchButton”>بحث</button>
+    </div>
+
+    <div class=“filters”>
+      <button class=“filter active” data-filter=“all”>الكل</button>
+      <button class=“filter” data-filter=“lost”>مفقود</button>
+      <button class=“filter” data-filter=“found”>تم العثور عليه</button>
+    </div>
+
+    <div class=“items-grid” id=“itemsGrid”>
+      <div class=“empty”>لا توجد بلاغات حتى الآن. أضيفي أول بلاغ!</div>
+    </div>
+  </div>
 </section>
 
-<footer>رجّعها | لأن كل غرض يستحق أن يعود لصاحبه 🤍</footer>
+<section id=“about”>
+<div class=“container”>
+    <div class=“section-heading”>
+      <h2>كيف تعمل رجّعها؟</h2>
+      <p>ثلاث خطوات بسيطة تساعد في إعادة الأغراض لأصحابها</p>
+    </div>
+
+    <div class=“about-grid”>
+      <div class=“about-card”>
+        <div class=“emoji”>📝</div>
+        <h3>1. أضيفي بلاغًا</h3>
+        <p>أدخلي معلومات الغرض المفقود أو الذي تم العثور عليه.</p>
+      </div>
+      <div class=“about-card”>
+        <div class=“emoji”>🔍</div>
+        <h3>2. ابحثي وتصفحي</h3>
+        <p>استخدمي البحث والتصنيفات للوصول إلى البلاغ المناسب.</p>
+      </div>
+      <div class=“about-card”>
+        <div class=“emoji”>🤝</div>
+        <h3>3. ساعدي في إعادته</h3>
+        <p>تساهم المنصة في تسهيل العثور على الأغراض المفقودة.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <strong>رجّعها | RAJEAHA</strong>
+  <p>كل غرض يستحق فرصة للعودة إلى صاحبه 💜</p>
+</footer>
+
+<!— نافذة المساعد —>
+<button class=“chat-launcher” id=“chatLauncher”>💬 تحتاج مساعدة؟</button>
+
+<div class=“chat-window” id=“chatWindow”>
+  <div class=“chat-header”>
+    <div>
+      <strong>مساعد رجّعها</strong>
+      <div style=“font-size:11px”>كيف نقدر نساعدك؟</div>
+    </div>
+    <button id=“closeChat” aria-label=“إغلاق”>×</button>
+  </div>
+
+  <div class=“chat-messages” id=“chatMessages”>
+    <div class=“message bot”>
+      أهلًا بك في رجّعها! 💜 اختاري أحد الأسئلة التالية عشان أساعدك.
+    </div>
+  </div>
+
+  <div class=“chat-options”>
+    <button data-question=“كيف أضيف بلاغ؟”>كيف أضيف بلاغ؟</button>
+    <button data-question=“كيف أبحث عن غرض؟”>كيف أبحث عن غرض؟</button>
+    <button data-question=“كيف أرفق صورة؟”>كيف أرفق صورة؟</button>
+    <button data-question=“ما هي رجّعها؟”>ما هي رجّعها؟</button>
+  </div>
+</div>
 
 <script>
-let items=[];
-function showForm(type){
-document.getElementById(‘type’).value=type;
-document.getElementById(‘formTitle’).textContent=
-type===‘lost’?’تسجيل غرض مفقود’:’تسجيل غرض تم العثور عليه’;
-document.getElementById(‘report’).scrollIntoView({behavior:’smooth’});
+const STORAGE_KEY = “rajeaha_reports_v1”;
+let reports = [];
+
+try {
+  reports = JSON.parse(localStorage.getItem(STORAGE_KEY) || “[]”);
+  if (!Array.isArray(reports)) reports = [];
+} catch {
+  reports = [];
 }
-document.getElementById(‘itemForm’).addEventListener(‘submit’,function(e){
-e.preventDefault();
-items.push({
-type:document.getElementById(‘type’).value,
-name:document.getElementById(‘name’).value,
-description:document.getElementById(‘description’).value,
-place:document.getElementById(‘place’).value,
-date:document.getElementById(‘date’).value
+
+let activeFilter = “all”;
+let selectedPhoto = “”;
+
+const form = document.getElementById(“reportForm”);
+const photoInput = document.getElementById(“photo”);
+const preview = document.getElementById(“preview”);
+
+photoInput.addEventListener(“change”, () => {
+  const file = photoInput.files[0];
+  selectedPhoto = “”;
+  preview.style.display = “none”;
+
+  if (!file) return;
+
+  if (!file.type.startsWith(“image/“)) {
+    alert(“اختاري ملف صورة من فضلك.”);
+    photoInput.value = “”;
+    return;
+  }
+
+  if (file.size > 700 * 1024) {
+    alert(“حجم الصورة كبير. اختاري صورة أقل من 700 كيلوبايت.”);
+    photoInput.value = “”;
+    return;
+  }
+
+  const reader = new FileReader();
+  reader.onload = () => {
+    selectedPhoto = reader.result;
+    preview.src = selectedPhoto;
+    preview.style.display = “block”;
+  };
+  reader.readAsDataURL(file);
 });
-this.reset();
-renderItems();
-alert(‘تم تسجيل البلاغ بنجاح!’);
-document.getElementById(‘search’).scrollIntoView({behavior:’smooth’});
+
+form.addEventListener(“submit”, (event) => {
+  event.preventDefault();
+
+  const report = {
+    id: Date.now(),
+    type: document.getElementById(“reportType”).value,
+    name: document.getElementById(“itemName”).value.trim(),
+    category: document.getElementById(“category”).value,
+    location: document.getElementById(“location”).value.trim(),
+    description: document.getElementById(“description”).value.trim(),
+    photo: selectedPhoto
+  };
+
+  reports.unshift(report);
+
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(reports));
+  } catch {
+    reports.shift();
+    alert(“مساحة التخزين في المتصفح غير كافية. جربي صورة أصغر.”);
+    return;
+  }
+
+  form.reset();
+  selectedPhoto = “”;
+  preview.src = “”;
+  preview.style.display = “none”;
+
+  renderReports();
+  alert(“تمت إضافة البلاغ بنجاح!”);
+  document.getElementById(“search”).scrollIntoView({behavior:”smooth”});
 });
-function renderItems(){
-let q=document.getElementById(‘searchInput’).value.trim().toLowerCase();
-let filtered=items.filter(x=>(x.name+’ ‘+x.description+’ ‘+x.place).toLowerCase().includes(q));
-document.getElementById(‘results’).innerHTML=filtered.map(x=>`
-<div class=“item”>
-<strong>${x.type===‘lost’?’🔴 غرض مفقود’:’🟢 غرض تم العثور عليه’}: ${escapeHTML(x.name)}</strong>
-<p>${escapeHTML(x.description)}</p>
-<p>📍 ${escapeHTML(x.place)} | ${escapeHTML(x.date)}</p>
-</div>`).join(‘’)||’<p>لا توجد أغراض مسجلة مطابقة للبحث حالياً.</p>’;
+
+function updateStats() {
+  document.getElementById(“totalCount”).textContent = reports.length;
+  document.getElementById(“lostCount”).textContent =
+    reports.filter(r => r.type === “lost”).length;
+  document.getElementById(“foundCount”).textContent =
+    reports.filter(r => r.type === “found”).length;
 }
-function escapeHTML(s){
-return s.replace(/[&<>”’]/g,c=>({‘&’:’&amp;’,’<‘:’&lt;’,’>’:’&gt;’,’”’:’&quot;’,”’”:’&#39;’}[c]));
+
+function renderReports() {
+  const grid = document.getElementById(“itemsGrid”);
+  const term = document.getElementById(“searchInput”).value.trim().toLowerCase();
+
+  const filtered = reports.filter(r => {
+    const matchesType = activeFilter === “all” || r.type === activeFilter;
+    const text = [r.name, r.category, r.location, r.description].join(“ “).toLowerCase();
+    return matchesType && text.includes(term);
+  });
+
+  grid.innerHTML = “”;
+
+  if (!filtered.length) {
+    grid.innerHTML = ‘<div class=“empty”>ما لقينا بلاغات مطابقة لبحثك.</div>’;
+  }
+
+  filtered.forEach(r => {
+    const card = document.createElement(“article”);
+    card.className = “item”;
+
+    const image = document.createElement(“div”);
+    image.className = “item-image”;
+
+    if (r.photo) {
+      const img = document.createElement(“img”);
+      img.src = r.photo;
+      img.alt = “صورة الغرض”;
+      image.appendChild(img);
+    } else {
+      image.textContent = “📦”;
+    }
+
+    const content = document.createElement(“div”);
+    content.className = “item-content”;
+
+    const badge = document.createElement(“span”);
+    badge.className = “pill”;
+    badge.textContent = r.type === “lost” ? “غرض مفقود” : “تم العثور عليه”;
+
+    const title = document.createElement(“h3”);
+    title.textContent = r.name;
+
+    const category = document.createElement(“p”);
+    category.textContent = “التصنيف: “ + r.category;
+
+    const location = document.createElement(“p”);
+    location.textContent = “الموقع: “ + r.location;
+
+    const description = document.createElement(“p”);
+    description.textContent = r.description;
+
+    content.append(badge, title, category, location, description);
+    card.append(image, content);
+    grid.appendChild(card);
+  });
+
+  updateStats();
 }
-renderItems();
+
+document.querySelectorAll(“.filter”).forEach(button => {
+  button.addEventListener(“click”, () => {
+    document.querySelectorAll(“.filter”).forEach(b => b.classList.remove(“active”));
+    button.classList.add(“active”);
+    activeFilter = button.dataset.filter;
+    renderReports();
+  });
+});
+
+document.getElementById(“searchButton”).addEventListener(“click”, renderReports);
+document.getElementById(“searchInput”).addEventListener(“input”, renderReports);
+
+/* تفاعلات المساعد */
+const chatWindow = document.getElementById(“chatWindow”);
+const chatMessages = document.getElementById(“chatMessages”);
+
+document.getElementById(“chatLauncher”).addEventListener(“click”, () => {
+  chatWindow.classList.toggle(“open”);
+});
+
+document.getElementById(“closeChat”).addEventListener(“click”, () => {
+  chatWindow.classList.remove(“open”);
+});
+
+const answers = {
+  “كيف أضيف بلاغ؟”: “من قسم إضافة بلاغ، اختاري نوع البلاغ، واكتبي اسم الغرض وتصنيفه وموقعه ووصفه، ثم اضغطي إرسال البلاغ.”,
+  “كيف أبحث عن غرض؟”: “انتقلي إلى قسم البحث، واكتبي اسم الغرض أو موقعه، ويمكنك اختيار تصنيف البلاغ: مفقود أو تم العثور عليه.”,
+  “كيف أرفق صورة؟”: “في نموذج البلاغ، اضغطي على خانة إرفاق صورة واختاري صورة الغرض من جهازك.”,
+  “ما هي رجّعها؟”: “رجّعها منصة تجريبية تساعد على تنظيم بلاغات الأغراض المفقودة والأغراض التي تم العثور عليها.”
+};
+
+document.querySelectorAll(“.chat-options button”).forEach(button => {
+  button.addEventListener(“click”, () => {
+    const question = button.dataset.question;
+
+    const userMessage = document.createElement(“div”);
+    userMessage.className = “message user”;
+    userMessage.textContent = question;
+    chatMessages.appendChild(userMessage);
+
+    const botMessage = document.createElement(“div”);
+    botMessage.className = “message bot”;
+    botMessage.textContent = answers[question] || “شكرًا لتواصلك معنا!”;
+    chatMessages.appendChild(botMessage);
+
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  });
+});
+
+renderReports();
 </script>
+
 </body>
 </html>
